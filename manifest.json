@@ -7,14 +7,14 @@
     "theme_color": "#2196F3",
     "icons": [
         {
-            "src": "/assets/images/c32.ico",
-            "sizes": "32x32",
+            "src": "/assets/images/favicon-192.png",
+            "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/assets/images/go-optimize.jpg",
+            "src": "/assets/images/logo.png",
             "sizes": "512x512",
-            "type": "image/jpg"
+            "type": "image/png"
         }
     ],
     "description": "《Golang 优化之路》我这几年总结的基础知识、源码分析、优化内容、架构理念。",
