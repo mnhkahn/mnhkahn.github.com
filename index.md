@@ -42,3 +42,5 @@ tagline: 人生得意须尽欢，莫使金樽空对月。
 <center>
 <a class="btn btn-large btn-primary" type="button" href="/all.html" target="_blank">全部文章</a>
 </center>
+
+{% include custom/newsletter.html %}

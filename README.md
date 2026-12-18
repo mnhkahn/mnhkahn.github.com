@@ -5,7 +5,7 @@ mnhkahn.github.com
 
 ## 博客邮件订阅
 
-所有文章在 Gitalk 评论前显示订阅卡片，表单直接提交到 Mailchimp，并在新窗口显示实际订阅结果。公开的表单参数在 `_config.yml` 的 `newsletter` 中维护；API Key 仅保存在仓库 Actions Secret `MAILCHIMP_API_KEY`，不进入网页或源码。
+所有文章在正文 EOF 标记之后、标签和分享之前显示订阅卡片；首页和全部文章页在文章列表末尾也显示。表单直接提交到 Mailchimp，并在新窗口显示实际订阅结果。公开的表单参数在 `_config.yml` 的 `newsletter` 中维护；API Key 仅保存在仓库 Actions Secret `MAILCHIMP_API_KEY`，不进入网页或源码。
 
 `Send Blog Newsletter` 在默认分支的 `pages-build-deployment` 成功后运行。它读取线上 `/newsletter.json`，确认其 revision 与该次部署一致，再通过 Mailchimp Marketing API 发信。发件人使用 Audience 的默认配置，默认将同批新增文章合并成一封标题、摘要和原文链接邮件。
 
