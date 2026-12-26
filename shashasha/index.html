@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>三国AI斗地主 · Google Play 封闭内测招募</title>
+  <meta name="description" content="离线畅玩三国AI斗地主与推倒胡麻将，支持手机本地运行开源大模型 AI 与局域网联机，零广告无内购。欢迎参与 Google Play 14 天封闭式内测！">
+  <link rel="icon" href="/assets/images/shashasha-logo.png" type="image/png">
+  <link rel="shortcut icon" href="/assets/images/shashasha-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/shashasha-logo.png">
+  <meta property="og:title" content="三国AI斗地主 · Google Play 封闭内测招募">
+  <meta property="og:description" content="单机离线斗地主 & 推倒胡麻将，支持本地开源大模型 AI 对战与局域网联机。诚邀加入 Google Play 14 天封闭式内测！">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blog.cyeam.com/shashasha/">
+  <meta property="og:image" content="https://blog.cyeam.com/assets/images/shashasha/feature.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://blog.cyeam.com/assets/images/shashasha/feature.webp">
+  <style>
+    :root {
+      --bg: #111915;
+      --bg-panel: #19241e;
+      --bg-card: #1f2d25;
+      --border: #36473a;
+      --gold: #e4c678;
+      --gold-soft: #c9ab63;
+      --jade: #3c6952;
+      --jade-bright: #579474;
+      --text: #f3e7ce;
+      --muted: #b9c1b2;
+      --warn-bg: #2f2518;
+      --warn-border: #8d6b32;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 15px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 0%, #1d3126 0%, var(--bg) 52%);
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 18px 64px; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 700; }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--gold-soft); }
+    .brand small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center;
+      margin-top: 28px; padding: 26px; background: linear-gradient(145deg, rgba(31,45,37,.95), rgba(20,30,24,.95));
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      color: var(--gold); background: rgba(228,198,120,.12); border: 1px solid rgba(228,198,120,.38);
+    }
+    h1 { margin: 12px 0 8px; font-size: 30px; line-height: 1.25; color: var(--gold); letter-spacing: .5px; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pill {
+      font-size: 12px; padding: 4px 10px; border-radius: 6px;
+      background: rgba(87,148,116,.15); border: 1px solid rgba(87,148,116,.35); color: #cde8d8;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: transform .12s, background .15s;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(180deg, #e7ca7e, #c9a24c); color: #1a160c;
+      box-shadow: 0 6px 16px rgba(228,198,120,.25);
+    }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--text); border-color: var(--gold-soft);
+    }
+    .btn-ghost {
+      background: transparent; color: var(--muted); border-color: var(--border);
+    }
+    .hero-media img {
+      width: 100%; height: auto; display: block; border-radius: 12px;
+      border: 1px solid rgba(228,198,120,.35);
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+    }
+
+    /* Section */
+    section { margin-top: 34px; }
+    h2 {
+      margin: 0 0 14px; font-size: 21px; color: var(--gold);
+      display: flex; align-items: center; gap: 8px;
+    }
+    h2::before {
+      content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--gold);
+    }
+
+    /* Beta Requirements Callout */
+    .callout {
+      padding: 18px 20px; border-radius: 14px;
+      background: var(--warn-bg); border: 1px solid var(--warn-border);
+      margin-bottom: 18px;
+    }
+    .callout strong { color: #ffd982; }
+    .callout p { margin: 6px 0; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .req-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px;
+    }
+    .req-card {
+      padding: 16px; border-radius: 12px; background: var(--bg-panel); border: 1px solid var(--border);
+    }
+    .req-num { font-size: 24px; font-weight: 800; color: var(--gold); line-height: 1.2; }
+    .req-title { font-weight: 700; margin: 4px 0; color: var(--text); }
+    .req-desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .step {
+      padding: 18px; border-radius: 14px; background: var(--bg-panel); border: 1px solid var(--border);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .step-no {
+      flex: none; width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(228,198,120,.16); border: 1px solid var(--gold);
+      color: var(--gold); font-weight: 800; display: grid; place-items: center; font-size: 15px;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
+    .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .copy-inline {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      padding: 4px 10px; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 13px; color: var(--gold); cursor: pointer;
+    }
+
+    /* Features */
+    .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .feat {
+      padding: 18px; border-radius: 14px; background: var(--bg-panel); border: 1px solid var(--border);
+    }
+    .feat h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold); }
+    .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Screenshots */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .shot {
+      margin: 0; background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; cursor: zoom-in;
+    }
+    .shot img { width: 100%; height: auto; display: block; }
+    .shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--muted); text-align: center; }
+
+    /* FAQ */
+    .faq { display: grid; gap: 10px; }
+    details {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    details p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    /* English summary */
+    .en-box {
+      padding: 20px; border-radius: 14px; background: var(--bg-panel); border: 1px solid var(--border);
+      font-size: 14px; color: var(--muted);
+    }
+    .en-box h3 { margin: 0 0 8px; color: var(--gold); font-size: 17px; }
+    .en-box ol { margin: 8px 0 0; padding-left: 20px; }
+    .en-box li { margin-bottom: 6px; }
+
+    /* Footer */
+    footer {
+      margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,.86); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 99; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 10px; border: 1px solid var(--gold-soft); }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .req-grid, .steps, .feat-grid, .gallery { grid-template-columns: 1fr; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/shashasha/">
+        <img src="/assets/images/shashasha-logo.png" alt="三国AI斗地主图标" width="44" height="44">
+        <span>三国AI斗地主<small>Three Kingdoms AI Dou Dizhu · com.shashasha.game</small></span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#beta">内测要求</a>
+        <a href="#steps">参与步骤</a>
+        <a href="#features">游戏特色</a>
+        <a href="#screenshots">实机截图</a>
+        <a href="#en" lang="en">English</a>
+        <a href="/shashasha/privacy/">隐私政策</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge">✦ Google Play 封闭式内测招募 · v0.7.0</span>
+        <h1>三国AI斗地主</h1>
+        <p class="subtitle">单机离线斗地主 + 推倒胡麻将，支持手机本地运行开源大语言模型 AI 对战与同 Wi-Fi 局域网联机。</p>
+        <div class="pills">
+          <span class="pill">零广告 · 无内购</span>
+          <span class="pill">无需注册登录</span>
+          <span class="pill">本地大模型离线算牌</span>
+          <span class="pill">Android 9.0+</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:lichao@cyeam.com?subject=%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BBGoogle%20Play%E5%86%85%E6%B5%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%8A%A0%E5%85%A5%E3%80%8A%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E3%80%8BGoogle%20Play%2014%E5%A4%A9%E5%B0%81%E9%97%AD%E5%86%85%E6%B5%8B%E3%80%82%0A%E6%88%91%E7%9A%84%20Google%20Play%20%E8%B4%A6%E5%8F%B7%E9%82%AE%E7%AE%B1%E6%98%AF%EF%BC%9A">发邮件报名内测</a>
+          <a class="btn btn-secondary" href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">网页加入封闭测试</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.shashasha.game" target="_blank" rel="noopener">Google Play 商店页</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="/assets/images/shashasha/feature.webp" alt="三国AI斗地主宣传横幅" width="1024" height="500">
+      </div>
+    </section>
+
+    <section id="beta">
+      <h2>Google Play 封闭内测要求</h2>
+      <div class="callout">
+        <p><strong>为什么需要您的帮助？</strong>根据 Google Play 个人开发者新应用上架规则，应用必须先由至少 <strong>12 名测试员</strong>连续参与 <strong>14 天封闭式测试</strong>，才能申请发布到正式商店。非常感谢每一位愿意帮忙测试的朋友！</p>
+        <p><strong>核心注意事项：</strong>加入后请将应用<strong>保留在手机上满 14 天不要卸载</strong>，也不要退出测试计划，期间每隔一两天随手打开玩一两局即可。</p>
+      </div>
+
+      <div class="req-grid">
+        <div class="req-card">
+          <div class="req-num">≥ 12 人</div>
+          <div class="req-title">需先加入白名单</div>
+          <p class="req-desc">封闭测试仅对白名单中的 Google 账号可见，请先提供您手机登录 Google Play 的 Gmail / Google 邮箱。</p>
+        </div>
+        <div class="req-card">
+          <div class="req-num">连续 14 天</div>
+          <div class="req-title">保持安装且不退出</div>
+          <p class="req-desc">自您点击接受测试并安装之日起，请保留安装满 14 天，期间不定期打开体验斗地主或麻将对局。</p>
+        </div>
+        <div class="req-card">
+          <div class="req-num">Android 9+</div>
+          <div class="req-title">系统与网络环境</div>
+          <p class="req-desc">支持 Android 9.0（API 28）及以上手机/平板，可正常访问 Google Play；游玩规则 AI 全程离线免流量。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <h2>4 步加入内测流程</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">1</div>
+          <div>
+            <h3>提交 Google 账号邮箱进白名单</h3>
+            <p>将您手机登录 Google Play 商店所使用的邮箱发送给我（邮件或微信均可），我添加到测试名单后会立刻回复您。</p>
+            <button type="button" class="copy-inline" id="copyEmailBtn" data-email="lichao@cyeam.com">点击复制邮箱：lichao@cyeam.com</button>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">2</div>
+          <div>
+            <h3>网页确认「成为测试人员」</h3>
+            <p>收到白名单确认后，用同一个 Google 账号打开 <a href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">封闭测试加入页面</a>，点击页面上的「<strong>成为测试人员</strong>」。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">3</div>
+          <div>
+            <h3>通过 Google Play 安装应用</h3>
+            <p>在同意页面点击「在 Google Play 上下载」，或直接打开 <a href="https://play.google.com/store/apps/details?id=com.shashasha.game" target="_blank" rel="noopener">Google Play 应用页</a> 安装《三国AI斗地主》。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">4</div>
+          <div>
+            <h3>连续保留 14 天并反馈体验</h3>
+            <p>14 天内请勿卸载或退出测试，偶尔打开体验斗地主、麻将、局域网或本地 AI 模型。任何 Bug、崩溃或建议欢迎发邮件至 <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>游戏核心特色</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>本地开源大模型 AI（离线算牌）</h3>
+          <p>内置轻量规则 AI 开机即玩；同时集成原生本地推理引擎，支持按需下载 Qwen3.5、Gemma 3、Phi-4-mini、Llama 3.2 等开源 GGUF 模型离线运行，支持语音播报出牌思路。</p>
+        </div>
+        <div class="feat">
+          <h3>经典斗地主 + 推倒胡麻将</h3>
+          <p>完整支持 54 张牌叫分/抢分、炸弹火箭翻倍、智能提示与断点续玩；外加 136 张推倒胡麻将，支持碰、明暗补杠、报听扣牌与完整亮牌复盘。</p>
+        </div>
+        <div class="feat">
+          <h3>六大三国角色 · 每座独立切模型</h3>
+          <p>刘备、曹操、孙权、吕布、诸葛亮、司马懿六位卡通角色各具牌风策略；长按牌桌任意角色即可单独指定不同 AI 模型，或接入自定义 OpenAI 兼容 HTTPS 接口。</p>
+        </div>
+        <div class="feat">
+          <h3>同 Wi-Fi 局域网联机 · 纯粹零广告</h3>
+          <p>聚会断网也能玩！同一 Wi-Fi 下自动发现房间，支持 2~3 人斗地主与 2~4 人麻将，空位自动补 AI。全程无广告、无内购、无真钱赌博、不强制注册账号。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>实机游戏截图（点击可放大）</h2>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="/assets/images/shashasha/01_home.webp" alt="游戏主界面" loading="lazy" width="1280" height="720">
+          <figcaption>游戏首页 · 斗地主 / 打麻将 / 局域网 / AI 中心</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/assets/images/shashasha/02_landlord.webp" alt="斗地主牌桌界面" loading="lazy" width="1280" height="720">
+          <figcaption>经典三人斗地主 · 卡通角色与智能提示</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/assets/images/shashasha/03_mahjong.webp" alt="推倒胡麻将界面" loading="lazy" width="1280" height="720">
+          <figcaption>四人推倒胡麻将 · 报听扣牌与 AI 建议</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/assets/images/shashasha/04_lineup.webp" alt="角色阵容与座位AI配置" loading="lazy" width="1280" height="720">
+          <figcaption>六大三国角色阵容 · 每个座位可独立切换 AI 模型</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/assets/images/shashasha/05_ai_models.webp" alt="AI中心本地大模型下载" loading="lazy" width="1280" height="720">
+          <figcaption>AI 中心 · 硬件评分推荐与按需下载本地大模型</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>内测常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>点开测试链接提示「应用无法提供 / 未找到」怎么办？</summary>
+          <p>通常有两个原因：① 您的 Google 邮箱尚未加入封闭测试白名单（请先发邮箱给作者添加）；② 手机浏览器当前登录的 Google 账号与您提交给作者的邮箱不一致，切换为同一账号后刷新即可。若刚提交审核，请等待 Google 封闭测试审核通过后重试。</p>
+        </details>
+        <details>
+          <summary>低内存手机能玩吗？必须下载几 GB 的大模型吗？</summary>
+          <p>完全不必！游戏默认使用内置离线规则 AI，无需下载任何额外文件，所有 Android 9+ 设备都能流畅秒开。若希望体验本地大模型推理，建议在 Wi-Fi 下按需下载（4~6GB 内存推荐 0.8B~2B 轻量模型，8GB+ 内存可体验 Qwen3.5-4B），也可配置云端 HTTPS 接口。</p>
+        </details>
+        <details>
+          <summary>测试期间有广告或收费吗？会收集隐私数据吗？</summary>
+          <p>无广告、无内购、无真钱赌博、无需注册登录。对局记录仅保存在本地，详细说明请参阅 <a href="/shashasha/privacy/">隐私政策</a>。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="en" lang="en">
+      <h2>Closed Beta Testing Guide (English)</h2>
+      <div class="en-box">
+        <h3>Help Us Pass Google Play's 14-Day Closed Testing</h3>
+        <p><strong>Three Kingdoms AI Dou Dizhu</strong> (<code>com.shashasha.game</code>) is a free, ad-free, offline-first Dou Dizhu &amp; Mahjong game featuring optional on-device open-source LLM opponents and local Wi-Fi LAN play (Android 9.0+).</p>
+        <ol>
+          <li>Send your Google Play account email to <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a> to be added to the tester whitelist.</li>
+          <li>Open the <a href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">Closed Testing Opt-in Link</a> with that Google account and tap <strong>Become a tester</strong>.</li>
+          <li>Install the game from <a href="https://play.google.com/store/apps/details?id=com.shashasha.game" target="_blank" rel="noopener">Google Play</a>.</li>
+          <li>Keep the app installed for <strong>14 consecutive days</strong> without opting out, and launch it occasionally to play a few rounds. Feedback is always welcome at <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Cyeam · 三国AI斗地主（<code>com.shashasha.game</code>）</span>
+      <span>
+        <a href="/shashasha/privacy/">隐私政策 / Privacy Policy</a> ·
+        <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a>
+      </span>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" alt="放大截图">
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copyEmailBtn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var email = btn.getAttribute('data-email');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              btn.textContent = '✓ 已复制：' + email;
+              setTimeout(function () { btn.textContent = '点击复制邮箱：' + email; }, 2200);
+            });
+          } else {
+            window.location.href = 'mailto:' + email;
+          }
+        });
+      }
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      document.querySelectorAll('.shot img').forEach(function (img) {
+        img.addEventListener('click', function () {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+        });
+      });
+      lb.addEventListener('click', function () {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+      });
+    })();
+  </script>
+</body>
+</html>
