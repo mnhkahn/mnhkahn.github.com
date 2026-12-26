@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>三国AI斗地主隐私政策 · Three Kingdoms AI Dou Dizhu Privacy Policy</title>
+  <link rel="icon" href="/assets/images/shashasha-logo.png" type="image/png">
+  <link rel="shortcut icon" href="/assets/images/shashasha-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/shashasha-logo.png">
+  <meta property="og:title" content="三国AI斗地主隐私政策 · Three Kingdoms AI Dou Dizhu Privacy Policy">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blog.cyeam.com/shashasha/privacy/">
+  <meta property="og:image" content="https://blog.cyeam.com/assets/images/shashasha-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://blog.cyeam.com/assets/images/shashasha-logo.png">
+  <style>
+    body { margin: auto; max-width: 45rem; padding: 1.5rem; font: 1rem/1.7 system-ui, sans-serif; color: #212837; background: #fffaf3; overflow-wrap: anywhere; }
+    a { color: #244ca3; }
+    .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e6dfd3; }
+    .brand { display: inline-flex; align-items: center; gap: 0.75rem; font-weight: 700; color: #212837; text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; display: block; }
+    .brand small { display: block; font-size: 0.8rem; font-weight: 500; color: #5c6473; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    article + article { border-top: 1px solid #d5ccbf; margin-top: 3rem; padding-top: 1rem; }
+    h1, h2 { line-height: 1.3; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="/assets/images/shashasha-logo.png" alt="三国AI斗地主 Logo" width="40" height="40">
+      <span>三国AI斗地主<small>Three Kingdoms AI Dou Dizhu · com.shashasha.game</small></span>
+    </div>
+    <nav aria-label="Language"><a href="#zh">简体中文</a><a href="#en" lang="en">English</a></nav>
+  </header>
+  <main>
+    <article id="zh">
+      <h1>三国AI斗地主隐私政策</h1>
+      <p>生效日期：2026 年 12 月 26 日。本隐私政策适用于 Cyeam 在 Google Play 提供的「三国AI斗地主」（包名：<code>com.shashasha.game</code>），包含单机与局域网斗地主、推倒胡麻将及可选的本地/云端 AI 对手功能。</p>
+
+      <h2>1. 保存在设备本地的数据</h2>
+      <p>应用无需注册或登录账号即可直接游玩。以下数据仅保存在你的设备本地存储中，不会上传至 Cyeam 服务器：</p>
+      <ul>
+        <li>对局战绩统计（胜率、积分、对局次数）与未完成牌局的断点续玩进度；</li>
+        <li>声音、震动、牌桌场景、默认角色及 AI 座位配置等应用偏好设置；</li>
+        <li>你主动下载到本机的开源大语言模型权重文件（GGUF），以及你自愿填写的第三方 OpenAI 兼容接口地址、模型名与 API Key。</li>
+      </ul>
+
+      <h2>2. 局域网联机（LAN）</h2>
+      <p>当你主动使用「局域网对战」在同一 Wi-Fi 下创建或加入房间时，应用会通过 Android 本地网络服务发现（NSD）和本地 TCP 连接与其他设备通信，仅在局域网设备之间同步设备显示名称与当前对局状态。联机数据不经过互联网，也不经由 Cyeam 服务器中转或存储。</p>
+
+      <h2>3. 可选的 AI 模型下载与第三方推理接口</h2>
+      <ul>
+        <li><strong>本地大模型下载：</strong>应用默认内置离线规则 AI，无需联网即可游玩。若你在「AI 中心」主动选择下载开源 GGUF 模型，应用会直接通过 HTTPS 连接你选择的开源模型平台（ModelScope 魔搭社区、Hugging Face 或 HF-Mirror）下载模型文件，目标平台会收到标准网络连接信息（如 IP 地址）。模型下载完成后，所有推理完全在你的手机本地离线运行。</li>
+        <li><strong>自定义 OpenAI 兼容接口：</strong>仅当你主动填写接口地址和密钥并启用该模式时，应用才会将当前牌局状态提示词直接发送至你指定的接口服务商以获取出牌决策与短语说明。提示词仅包含公开牌面与规则信息，不含个人身份信息；Cyeam 服务器不会中转、记录或保存你的 API Key 或请求内容。</li>
+      </ul>
+
+      <h2>4. 诊断与基础统计（Firebase）</h2>
+      <p>为保障应用稳定性和排查崩溃，Google Play 版集成了 Google Firebase Analytics 与 Firebase Crashlytics，用于收集有限的匿名事件（如开局、重开、界面切换、AI 模式类别）及应用崩溃堆栈与设备运行环境诊断信息。我们<strong>不收集</strong>你的手牌内容、个人身份信息或广告标识符（已关闭广告 ID 收集与个性化广告信号），应用内亦无任何第三方广告。</p>
+
+      <h2>5. 生成式 AI 内容与举报</h2>
+      <p>当启用大模型 AI 对手时，模型可能生成简短的出牌思路提示。应用内置了输出长度与内容安全护栏，并在对局界面提供应用内「举报/屏蔽 AI 发言」入口，你可随时举报不当内容或关闭 AI 思路播报。</p>
+
+      <h2>6. 数据保留、删除与联系我们</h2>
+      <p>本应用不建立用户账号。你可随时在「AI 中心」删除已下载的本地模型文件，或在 Android 系统「设置 &gt; 应用 &gt; 三国AI斗地主 &gt; 存储」中清除应用数据，以彻底删除所有本地战绩、配置与密钥。如对本隐私政策有任何疑问或数据相关请求，请联系：<a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a>。</p>
+    </article>
+
+    <article id="en" lang="en">
+      <h1>Three Kingdoms AI Dou Dizhu Privacy Policy</h1>
+      <p>Effective date: December 26, 2026. This Privacy Policy applies to the Google Play edition of <strong>Three Kingdoms AI Dou Dizhu</strong> (<code>com.shashasha.game</code>) provided by Cyeam, featuring offline and LAN Dou Dizhu, Mahjong, and optional on-device or user-configured AI opponents.</p>
+
+      <h2>1. Data Stored Locally on Your Device</h2>
+      <p>No account registration or sign-in is required. The following data is stored exclusively on your device and is never uploaded to Cyeam servers:</p>
+      <ul>
+        <li>Match statistics (wins, scores, rounds played) and in-progress game resume state;</li>
+        <li>Audio, haptic, table theme, character, and per-seat AI preferences;</li>
+        <li>Open-source GGUF model files you choose to download locally, and any third-party OpenAI-compatible API base URL, model name, and API key you voluntarily enter.</li>
+      </ul>
+
+      <h2>2. Local Network (LAN) Multiplayer</h2>
+      <p>When you choose to host or join a LAN room on the same Wi-Fi network, the app uses Android Network Service Discovery (NSD) and local TCP sockets to exchange your device display name and match actions directly with nearby peers. LAN match traffic stays on your local network and is never routed through or stored on Cyeam servers.</p>
+
+      <h2>3. Optional AI Model Downloads &amp; Third-Party APIs</h2>
+      <ul>
+        <li><strong>On-device LLM downloads:</strong> The app works fully offline with its built-in rule AI. If you choose to download an open-source GGUF model in the AI Center, the app connects directly over HTTPS to your selected model hub (ModelScope, Hugging Face, or HF-Mirror), which receives standard network request metadata such as your IP address. Once downloaded, model inference runs completely offline on your device.</li>
+        <li><strong>User-configured OpenAI-compatible API:</strong> Only if you explicitly enter an endpoint and enable remote API mode will the app send card/tile state prompts directly to your chosen provider to compute a move. Prompts contain only game-state data and no personal identity information. Cyeam servers never relay, inspect, or store your API keys or prompts.</li>
+      </ul>
+
+      <h2>4. Crash Diagnostics &amp; Basic Analytics (Firebase)</h2>
+      <p>To maintain app stability and diagnose crashes, the Google Play edition uses Google Firebase Analytics and Firebase Crashlytics to collect bounded, non-personal app interaction events (such as game start/exit, screen views, and AI mode category) along with crash stack traces and device diagnostic metadata. We do <strong>not</strong> collect hand cards, personal identity data, or Advertising IDs (Ad ID collection and ad personalization signals are disabled), and the app contains no ads.</p>
+
+      <h2>5. Generative AI Safety &amp; In-App Reporting</h2>
+      <p>When an LLM opponent is enabled, it may produce brief move-rationale remarks. The app applies output guardrails and provides an in-app option to flag/hide AI remarks or disable AI thought speech at any time.</p>
+
+      <h2>6. Retention, Deletion &amp; Contact</h2>
+      <p>Because the app does not create user accounts, you can remove downloaded models inside the AI Center or clear all local scores, preferences, and API keys via Android Settings &gt; Apps &gt; Storage &gt; Clear data. If you have questions or requests regarding this policy, please contact <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a>.</p>
+    </article>
+  </main>
+</body>
+</html>
