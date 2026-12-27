@@ -139,6 +139,20 @@
     .feat h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold); }
     .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
+    /* Direct Download Card */
+    .download-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 22px 24px; border-radius: 16px;
+      background: linear-gradient(145deg, rgba(31,45,37,.95), rgba(20,30,24,.95));
+      border: 1px solid rgba(228,198,120,.38);
+    }
+    .download-info { flex: 1 1 360px; }
+    .download-info h3 { margin: 0 0 6px; font-size: 17px; color: var(--gold); }
+    .download-info p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .download-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: #cde8d8; }
+    .download-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .download-cta small { font-size: 12px; color: var(--muted); }
+
     /* Join Beta Steps */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .step {
@@ -206,9 +220,10 @@
         <span>三国AI斗地主<small>Three Kingdoms AI Dou Dizhu · com.shashasha.game</small></span>
       </a>
       <nav class="nav" aria-label="页面导航">
+        <a href="#download">直接下载</a>
         <a href="#screenshots">实机截图</a>
         <a href="#features">游戏特色</a>
-        <a href="#join">加入内测</a>
+        <a href="#join">Google Play 内测</a>
         <a href="#en" lang="en">English</a>
         <a href="/shashasha/privacy/">隐私政策</a>
       </nav>
@@ -223,12 +238,13 @@
         <div class="pills">
           <span class="pill">人机胜率实时对决</span>
           <span class="pill">本地大模型离线算牌</span>
+          <span class="pill">手机 / Android TV 通用</span>
           <span class="pill">零广告 · 无内购</span>
-          <span class="pill">Android 9.0+</span>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="mailto:lichao@cyeam.com?subject=%E6%8E%A5%E5%8F%97%E6%8C%91%E6%88%98%EF%BC%9A%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E5%86%85%E6%B5%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%9D%A5%E8%AF%95%E8%AF%95%E8%83%BD%E4%B8%8D%E8%83%BD%E6%89%93%E8%BF%87%E3%80%8A%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E3%80%8B%E9%87%8C%E7%9A%84AI%EF%BC%81%0A%E6%88%91%E7%9A%84%20Google%20Play%20%E8%B4%A6%E5%8F%B7%E9%82%AE%E7%AE%B1%E6%98%AF%EF%BC%9A">接受挑战 · 报名内测</a>
-          <a class="btn btn-secondary" href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">网页加入内测</a>
+          <a class="btn btn-primary" href="https://www.cyeam.com/api/apps/shashasha/download">下载 APK（手机 / TV 通用）</a>
+          <a class="btn btn-secondary" href="mailto:lichao@cyeam.com?subject=%E6%8E%A5%E5%8F%97%E6%8C%91%E6%88%98%EF%BC%9A%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E5%86%85%E6%B5%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%9D%A5%E8%AF%95%E8%AF%95%E8%83%BD%E4%B8%8D%E8%83%BD%E6%89%93%E8%BF%87%E3%80%8A%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E3%80%8B%E9%87%8C%E7%9A%84AI%EF%BC%81%0A%E6%88%91%E7%9A%84%20Google%20Play%20%E8%B4%A6%E5%8F%B7%E9%82%AE%E7%AE%B1%E6%98%AF%EF%BC%9A">报名 Google Play 内测</a>
+          <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">网页加入内测</a>
           <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.shashasha.game" target="_blank" rel="noopener">Google Play 商店页</a>
         </div>
       </div>
@@ -286,8 +302,28 @@
       </div>
     </section>
 
+    <section id="download">
+      <h2>直接下载 APK（手机 &amp; 智能电视通用）</h2>
+      <p class="section-lead">无需 Google Play 账号，一个安装包同时支持 Android 手机、平板与智能电视，安装后支持应用内自动检查更新。</p>
+      <div class="download-card">
+        <div class="download-info">
+          <h3>三国AI斗地主 · 通用正式版 APK</h3>
+          <p>兼容 <strong>Android 4.3+</strong> 手机、平板及智能电视（支持电视桌面入口与遥控器方向键操控）。内置离线规则 AI 开机即玩，Android 9.0+ 64 位设备可在游戏内按需下载本地大模型。</p>
+          <div class="download-meta">
+            <span>包名：<code>com.shashasha.game</code></span>
+            <span>架构：ARMv7 / ARM64 / x86_64</span>
+            <span>支持应用内自动检查更新</span>
+          </div>
+        </div>
+        <div class="download-cta">
+          <a class="btn btn-primary" href="https://www.cyeam.com/api/apps/shashasha/download">立即下载最新 APK</a>
+          <small>自动获取最新正式版安装包</small>
+        </div>
+      </div>
+    </section>
+
     <section id="join">
-      <h2>不服来战 · 3 步加入内测</h2>
+      <h2>Google Play 通道 · 3 步加入内测</h2>
       <p class="section-lead">选好你的三国角色和对手大模型，来试试看是你把 AI 按在地上摩擦，还是被 AI 算牌反杀！</p>
       <div class="steps">
         <div class="step">
@@ -323,8 +359,12 @@
           <p>通常是因为邮箱尚未加入白名单，或浏览器登录的 Google 账号与报名的邮箱不一致。发邮箱给我确认添加，并在浏览器切换到同一 Google 账号刷新即可。</p>
         </details>
         <details>
+          <summary>智能电视 / 电视盒子怎么安装和操控？</summary>
+          <p>直接下载通用版 APK（<a href="https://www.cyeam.com/api/apps/shashasha/download">点此下载</a>）拷贝到 U 盘或通过局域网传到电视安装即可。支持 Android 4.3+ 电视系统，主页和牌桌均适配遥控器方向键与确认键操作。</p>
+        </details>
+        <details>
           <summary>低内存手机能玩吗？必须下载本地大模型吗？</summary>
-          <p>完全不必！游戏默认使用内置离线规则 AI，无需下载任何额外文件，所有 Android 9+ 手机都能流畅秒开。若想体验本地大模型，可在 Wi-Fi 下按需下载（4~6GB 内存推荐 0.8B~2B 轻量模型，8GB+ 内存可体验 Qwen3.5-4B），也可配置云端 HTTPS 接口。</p>
+          <p>完全不必！游戏默认使用内置离线规则 AI，无需下载任何额外文件，直接下载的通用 APK 支持 Android 4.3+ 手机与智能电视，Google Play 版支持 Android 9.0+。若想体验本地大模型，可在 Android 9.0+ 64 位设备上通过 Wi-Fi 按需下载（4~6GB 内存推荐 0.8B~2B 轻量模型，8GB+ 内存可体验 Qwen3.5-4B），也可配置云端 HTTPS 接口。</p>
         </details>
         <details>
           <summary>有广告或收费吗？隐私如何保护？</summary>
@@ -336,10 +376,11 @@
     <section id="en" lang="en">
       <h2>Can You Beat On-Device LLM AI? (English)</h2>
       <div class="en-box">
-        <h3>Challenge Local LLM Opponents on Google Play Beta</h3>
+        <h3>Download Direct APK (Phone &amp; Android TV) or Join Google Play Beta</h3>
         <p>Think you can outsmart AI at Dou Dizhu &amp; Mahjong? <strong>Three Kingdoms AI Dou Dizhu</strong> (<code>com.shashasha.game</code>) runs open-source LLMs locally on your Android phone—counting cards, planning combos, and voicing its rationale—with zero ads and no in-app purchases.</p>
+        <p><strong>Direct APK (Android 4.3+ Phone &amp; Android TV):</strong> <a href="https://www.cyeam.com/api/apps/shashasha/download">Download Latest APK</a> (universal build with TV D-pad support and in-app updates; on-device LLM requires 64-bit Android 9.0+).</p>
         <ol>
-          <li>Send your Google Play account email to <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a> to be added to the beta whitelist.</li>
+          <li>Or for Google Play Beta: send your Google Play account email to <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a> to be added to the beta whitelist.</li>
           <li>Open the <a href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">Beta Opt-in Link</a> with that Google account and tap <strong>Become a tester</strong>.</li>
           <li>Install the game from <a href="https://play.google.com/store/apps/details?id=com.shashasha.game" target="_blank" rel="noopener">Google Play</a> and enjoy! Feedback is always welcome at <a href="mailto:lichao@cyeam.com">lichao@cyeam.com</a>.</li>
         </ol>
