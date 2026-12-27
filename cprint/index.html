@@ -56,11 +56,12 @@
 
     /* Hero */
     .hero {
-      display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: center;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px 28px; align-items: center;
       margin-top: 26px; padding: 26px; background: linear-gradient(145deg, rgba(19,48,58,.95), rgba(10,27,33,.95));
       border: 1px solid var(--border); border-radius: 18px;
       box-shadow: 0 18px 40px rgba(0,0,0,.35);
     }
+    .hero > * { min-width: 0; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
@@ -73,13 +74,18 @@
     }
     .challenge-line em { font-style: normal; color: #ff8e66; border-bottom: 2px solid rgba(255,142,102,.65); padding-bottom: 1px; }
     .subtitle { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       font-size: 11.5px; line-height: 1.3; padding: 4px 8px; border-radius: 6px; white-space: nowrap;
       background: rgba(92,211,230,.12); border: 1px solid rgba(92,211,230,.3); color: #cdeff5;
     }
-    .dl-groups { display: grid; gap: 10px; }
+    .dl-groups {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px;
+    }
     .dl-group {
+      min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
       padding: 12px 14px; border-radius: 12px;
       background: rgba(8,24,29,.65); border: 1px solid var(--border);
     }
@@ -115,7 +121,7 @@
       background: rgba(19,48,58,.45); color: var(--muted); border-color: var(--border);
     }
     .btn-ghost:hover { color: var(--text); border-color: var(--accent-soft); }
-    .btn-sm { padding: 7px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn-sm { padding: 9px 10px; font-size: 12.5px; border-radius: 9px; }
     .hero-media img {
       width: 100%; height: auto; display: block; border-radius: 12px;
       border: 1px solid rgba(92,211,230,.35);
@@ -226,13 +232,18 @@
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 10px; border: 1px solid var(--accent-soft); }
 
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; padding: 20px; }
+    @media (max-width: 840px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
+      .dl-groups { grid-template-columns: 1fr; gap: 10px; }
       .dl-group-head { flex-wrap: wrap; }
+      .dl-direct-row .btn { white-space: normal; text-align: center; line-height: 1.4; }
       .steps, .feat-grid, .gallery-3 { grid-template-columns: 1fr; }
       h1 { font-size: 26px; }
     }
-    @media (max-width: 380px) {
+    @media (max-width: 420px) {
+      .dl-play-row .btn-sm { padding: 8px 6px; font-size: 12px; }
+    }
+    @media (max-width: 340px) {
       .dl-play-row { grid-template-columns: 1fr; }
     }
   </style>
@@ -255,7 +266,7 @@
     </header>
 
     <section class="hero">
-      <div>
+      <div class="hero-copy">
         <span class="badge">🖨️ 全内置开源驱动 · Google Play 内测 v2.0.2</span>
         <h1>cPrint</h1>
         <p class="challenge-line">插上 USB-C 线，<em>无广告直接开打</em></p>
@@ -266,34 +277,34 @@
           <span class="pill">IPP-over-USB 免驱</span>
           <span class="pill">系统打印服务</span>
         </div>
-        <div class="dl-groups">
-          <div class="dl-group dl-group-primary">
-            <div class="dl-group-head">
-              <span class="dl-group-title">直接下载 APK（国内推荐）</span>
-              <span class="dl-group-meta">Android 8.0+ · 支持应用内自动更新</span>
-            </div>
-            <div class="dl-direct-row">
-              <a class="btn btn-primary" href="https://github.com/mnhkahn/cPrint/releases/latest" target="_blank" rel="noopener">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V2.25A.75.75 0 0 1 8 1.5ZM2.5 12.75a.75.75 0 0 1 .75-.75h9.5a.75.75 0 0 1 0 1.5h-9.5a.75.75 0 0 1-.75-.75Z"/></svg>
-                下载最新正式版 APK（GitHub Releases）
-              </a>
-            </div>
-          </div>
-          <div class="dl-group">
-            <div class="dl-group-head">
-              <span class="dl-group-title">Google Play 下载</span>
-              <span class="dl-group-meta">Android 8.0+ · 封闭式测试</span>
-            </div>
-            <div class="dl-play-row">
-              <a class="btn btn-secondary btn-sm" href="mailto:lichao@cyeam.com?subject=%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%20cPrint%20Google%20Play%20%E5%86%85%E6%B5%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%20cPrint%20%E7%9A%84%20Google%20Play%20%E5%86%85%E6%B5%8B%E3%80%82%0A%E6%88%91%E7%9A%84%20Google%20Play%20%E8%B4%A6%E5%8F%B7%E9%82%AE%E7%AE%B1%E6%98%AF%EF%BC%9A">报名内测</a>
-              <a class="btn btn-ghost btn-sm" href="https://play.google.com/apps/testing/com.cprint.app" target="_blank" rel="noopener">网页加入 ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://play.google.com/store/apps/details?id=com.cprint.app" target="_blank" rel="noopener">商店页 ↗</a>
-            </div>
-          </div>
-        </div>
       </div>
       <div class="hero-media">
         <img src="/assets/images/cprint/feature.png" alt="cPrint 宣传横幅" width="1024" height="500">
+      </div>
+      <div class="dl-groups">
+        <div class="dl-group dl-group-primary">
+          <div class="dl-group-head">
+            <span class="dl-group-title">直接下载 APK（国内推荐）</span>
+            <span class="dl-group-meta">Android 8.0+ · 支持应用内自动更新</span>
+          </div>
+          <div class="dl-direct-row">
+            <a class="btn btn-primary" href="https://github.com/mnhkahn/cPrint/releases/latest" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V2.25A.75.75 0 0 1 8 1.5ZM2.5 12.75a.75.75 0 0 1 .75-.75h9.5a.75.75 0 0 1 0 1.5h-9.5a.75.75 0 0 1-.75-.75Z"/></svg>
+              下载最新正式版 APK（GitHub Releases）
+            </a>
+          </div>
+        </div>
+        <div class="dl-group">
+          <div class="dl-group-head">
+            <span class="dl-group-title">Google Play 下载</span>
+            <span class="dl-group-meta">Android 8.0+ · 封闭式测试</span>
+          </div>
+          <div class="dl-play-row">
+            <a class="btn btn-secondary btn-sm" href="mailto:lichao@cyeam.com?subject=%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%20cPrint%20Google%20Play%20%E5%86%85%E6%B5%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%20cPrint%20%E7%9A%84%20Google%20Play%20%E5%86%85%E6%B5%8B%E3%80%82%0A%E6%88%91%E7%9A%84%20Google%20Play%20%E8%B4%A6%E5%8F%B7%E9%82%AE%E7%AE%B1%E6%98%AF%EF%BC%9A">报名内测</a>
+            <a class="btn btn-ghost btn-sm" href="https://play.google.com/apps/testing/com.cprint.app" target="_blank" rel="noopener">网页加入 ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://play.google.com/store/apps/details?id=com.cprint.app" target="_blank" rel="noopener">商店页 ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
