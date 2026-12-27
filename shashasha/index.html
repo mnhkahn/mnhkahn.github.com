@@ -60,6 +60,7 @@
       border: 1px solid var(--border); border-radius: 18px;
       box-shadow: 0 18px 40px rgba(0,0,0,.35);
     }
+    .hero > * { min-width: 0; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
@@ -72,16 +73,35 @@
     }
     .challenge-line em { font-style: normal; color: #ffcf6e; border-bottom: 2px solid rgba(255,207,110,.6); padding-bottom: 1px; }
     .subtitle { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pills { display: flex; flex-wrap: nowrap; gap: 6px; margin-bottom: 16px; }
     .pill {
-      font-size: 12px; padding: 4px 10px; border-radius: 6px;
+      font-size: 11.5px; line-height: 1.3; padding: 4px 8px; border-radius: 6px; white-space: nowrap;
       background: rgba(87,148,116,.15); border: 1px solid rgba(87,148,116,.35); color: #cde8d8;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dl-groups { display: grid; gap: 10px; }
+    .dl-group {
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(15,23,18,.62); border: 1px solid var(--border);
+    }
+    .dl-group-primary {
+      background: linear-gradient(135deg, rgba(44,61,49,.52), rgba(18,28,22,.78));
+      border-color: rgba(228,198,120,.38);
+    }
+    .dl-group-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 9px; font-size: 12px;
+    }
+    .dl-group-title { font-weight: 700; color: var(--text); }
+    .dl-group-primary .dl-group-title { color: var(--gold); }
+    .dl-group-meta { color: var(--muted); font-size: 11.5px; }
+    .dl-direct-row { display: flex; }
+    .dl-direct-row .btn { flex: 1; }
+    .dl-play-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      border: 1px solid transparent; cursor: pointer; transition: transform .12s, background .15s;
+      padding: 9px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+      transition: transform .12s, background .15s, border-color .15s, color .15s;
     }
     .btn:hover { text-decoration: none; transform: translateY(-1px); }
     .btn-primary {
@@ -92,8 +112,10 @@
       background: var(--bg-card); color: var(--text); border-color: var(--gold-soft);
     }
     .btn-ghost {
-      background: transparent; color: var(--muted); border-color: var(--border);
+      background: rgba(31,45,37,.45); color: var(--muted); border-color: var(--border);
     }
+    .btn-ghost:hover { color: var(--text); border-color: var(--gold-soft); }
+    .btn-sm { padding: 7px 10px; font-size: 12.5px; border-radius: 8px; }
     .hero-media img {
       width: 100%; height: auto; display: block; border-radius: 12px;
       border: 1px solid rgba(228,198,120,.35);
@@ -207,8 +229,13 @@
 
     @media (max-width: 780px) {
       .hero { grid-template-columns: 1fr; padding: 20px; }
+      .pills { flex-wrap: wrap; }
+      .dl-group-head { flex-wrap: wrap; }
       .steps, .feat-grid, .gallery { grid-template-columns: 1fr; }
       h1 { font-size: 26px; }
+    }
+    @media (max-width: 380px) {
+      .dl-play-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -236,16 +263,35 @@
         <p class="challenge-line">来试一局：<em>你真的能打过手机里的 AI 吗？</em></p>
         <p class="subtitle">对手跑的是你手机本地的开源大模型——会记牌、会算残局、还会边打边念出牌思路！斗地主 + 推倒胡麻将双局开打，打完直接看你和 AI 的胜率对决。</p>
         <div class="pills">
-          <span class="pill">人机胜率实时对决</span>
-          <span class="pill">本地大模型离线算牌</span>
-          <span class="pill">手机 / Android TV 通用</span>
-          <span class="pill">零广告 · 无内购</span>
+          <span class="pill">人机胜率对决</span>
+          <span class="pill">本地离线大模型</span>
+          <span class="pill">手机 / TV 通用</span>
+          <span class="pill">零广告无内购</span>
         </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://www.cyeam.com/api/apps/shashasha/download">下载 APK（手机 / TV 通用）</a>
-          <a class="btn btn-secondary" href="mailto:lichao@cyeam.com?subject=%E6%8E%A5%E5%8F%97%E6%8C%91%E6%88%98%EF%BC%9A%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E5%86%85%E6%B5%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%9D%A5%E8%AF%95%E8%AF%95%E8%83%BD%E4%B8%8D%E8%83%BD%E6%89%93%E8%BF%87%E3%80%8A%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E3%80%8B%E9%87%8C%E7%9A%84AI%EF%BC%81%0A%E6%88%91%E7%9A%84%20Google%20Play%20%E8%B4%A6%E5%8F%B7%E9%82%AE%E7%AE%B1%E6%98%AF%EF%BC%9A">报名 Google Play 内测</a>
-          <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">网页加入内测</a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.shashasha.game" target="_blank" rel="noopener">Google Play 商店页</a>
+        <div class="dl-groups">
+          <div class="dl-group dl-group-primary">
+            <div class="dl-group-head">
+              <span class="dl-group-title">直接下载 APK</span>
+              <span class="dl-group-meta">Android 4.3+ · 手机 / TV 通用 · 自动更新</span>
+            </div>
+            <div class="dl-direct-row">
+              <a class="btn btn-primary" href="https://www.cyeam.com/api/apps/shashasha/download">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V2.25A.75.75 0 0 1 8 1.5ZM2.5 12.75a.75.75 0 0 1 .75-.75h9.5a.75.75 0 0 1 0 1.5h-9.5a.75.75 0 0 1-.75-.75Z"/></svg>
+                下载通用版 APK（手机 / 电视）
+              </a>
+            </div>
+          </div>
+          <div class="dl-group">
+            <div class="dl-group-head">
+              <span class="dl-group-title">Google Play 下载</span>
+              <span class="dl-group-meta">Android 9.0+ · 内测通道</span>
+            </div>
+            <div class="dl-play-row">
+              <a class="btn btn-secondary btn-sm" href="mailto:lichao@cyeam.com?subject=%E6%8E%A5%E5%8F%97%E6%8C%91%E6%88%98%EF%BC%9A%E7%94%B3%E8%AF%B7%E5%8A%A0%E5%85%A5%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E5%86%85%E6%B5%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%9D%A5%E8%AF%95%E8%AF%95%E8%83%BD%E4%B8%8D%E8%83%BD%E6%89%93%E8%BF%87%E3%80%8A%E4%B8%89%E5%9B%BDAI%E6%96%97%E5%9C%B0%E4%B8%BB%E3%80%8B%E9%87%8C%E7%9A%84AI%EF%BC%81%0A%E6%88%91%E7%9A%84%20Google%20Play%20%E8%B4%A6%E5%8F%B7%E9%82%AE%E7%AE%B1%E6%98%AF%EF%BC%9A">报名内测</a>
+              <a class="btn btn-ghost btn-sm" href="https://play.google.com/apps/testing/com.shashasha.game" target="_blank" rel="noopener">网页加入 ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://play.google.com/store/apps/details?id=com.shashasha.game" target="_blank" rel="noopener">商店页 ↗</a>
+            </div>
+          </div>
         </div>
       </div>
       <div class="hero-media">
