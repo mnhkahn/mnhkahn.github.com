@@ -44,6 +44,7 @@
     "/ai/2026/06/30/ai-model-types-guide",
     "/ai/2026/07/21/cyeam-cli-mail-skill",
     "/ai/2026/10/15/agent-client-protocol",
+    "/ai/2026/12/27/ai-efficiency",
     "/android/2014/07/14/android_l_preview",
     "/android/2014/07/17/avd_camera",
     "/beego/2014/11/12/beego_config",
@@ -213,18 +214,6 @@
     "/web/2014/12/01/golang_pup",
     "/web/2015/01/20/urlsafebase64"
   ],
-  "pending": {
-    "posts": [
-      {
-        "id": "/ai/2026/12/27/ai-efficiency",
-        "title": "AI 到底如何提效：打破职能壁垒、宏观把控与测试兜底",
-        "description": "从“个人提效不等于组织提效”聊起，结合 4 天完成 3 周底层核心模块重构的实战经验，探讨 AI 真正提效的三个关键：打破传统职能分工、放弃逐行 Review 转向宏观把控，以及补齐项目的可测能力。",
-        "url": "https://blog.cyeam.com/ai/2026/12/27/ai-efficiency",
-        "newsletter": true
-      }
-    ],
-    "title": "cyeam-blog-02555d70230534738714a8c7",
-    "campaign_id": "1d2f4ab93a"
-  },
-  "last_campaign_id": "6a0a14831d"
+  "pending": null,
+  "last_campaign_id": "1d2f4ab93a"
 }
