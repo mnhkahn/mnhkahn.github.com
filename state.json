@@ -45,6 +45,7 @@
     "/ai/2026/07/21/cyeam-cli-mail-skill",
     "/ai/2026/10/15/agent-client-protocol",
     "/ai/2026/12/27/ai-efficiency",
+    "/ai/2027/01/01/state-of-llms-2026",
     "/android/2014/07/14/android_l_preview",
     "/android/2014/07/17/avd_camera",
     "/beego/2014/11/12/beego_config",
@@ -214,18 +215,6 @@
     "/web/2014/12/01/golang_pup",
     "/web/2015/01/20/urlsafebase64"
   ],
-  "pending": {
-    "posts": [
-      {
-        "id": "/ai/2027/01/01/state-of-llms-2026",
-        "title": "The State of LLMs 2026：开源模型只落后 3~6 个月，架构比拼全在省显存",
-        "description": "编译 Sebastian Raschka 年度总结：2026 年开源权重模型发布 98 个、与闭源差距缩小到 3~6 个月；架构创新围绕 KV cache 做文章（MLA、混合注意力、循环 Transformer、n-gram 嵌入）；预训练远未撞墙，post-training 与 harness 工程贡献巨大；决策模型意外走红。文末附他对 2027 的预测。",
-        "url": "https://blog.cyeam.com/ai/2027/01/01/state-of-llms-2026",
-        "newsletter": true
-      }
-    ],
-    "title": "cyeam-blog-304710587fcb33674a9fba7d",
-    "campaign_id": "30f1f9359c"
-  },
-  "last_campaign_id": "1d2f4ab93a"
+  "pending": null,
+  "last_campaign_id": "30f1f9359c"
 }
